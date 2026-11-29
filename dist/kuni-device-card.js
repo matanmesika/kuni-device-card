@@ -3,7 +3,7 @@
  * Shows the device, the fill level of every loaded scent, and lets you switch
  * scent, power, intensity and the run timer. Only standard HA services are used. */
 const KUNI_DOMAIN = "kuni";
-const KUNI_VERSION = "0.2.4";
+const KUNI_VERSION = "0.2.5";
 // Photo shipped next to the card (HACS installs both into www/community/kuni-device-card/).
 const DEFAULT_PHOTO = "/local/community/kuni-device-card/kuni.webp";
 const BAD_STATES = new Set(["unknown", "unavailable"]);
@@ -218,24 +218,38 @@ const KUNI_STYLES = `
   @media (prefers-reduced-motion:reduce){ha-card[data-on=true] .device .kuni-mist{animation:none}}
 `;
 
-// Update the card without replacing its <ha-card>. Themes style cards through card-mod,
-// which attaches to the card's ha-card once and keeps its styles in the shadow root;
-// rebuilding the whole shadow root dropped both, so the card lost the theme's glass.
+// Update the card in place instead of rebuilding it. Themes style cards through card-mod,
+// which attaches to the card's ha-card once and keeps its styles in the shadow root, so the
+// ha-card must stay. Everything else is updated node by node as well: an element whose tag is
+// unchanged is kept and only its changed attributes and text are written, so a state change
+// (or opening a pop-up) no longer replaces every button, icon and the <style>. Replacing them
+// made the buttons flash white (drawn unstyled for a moment) on top of the theme's glass.
+// Form fields are replaced only when their markup changes, so their typed value follows the
+// markup exactly as before.
 function paintShadow(root, html) {
-  const card = root.children ? [...root.children].find((n) => n.localName === "ha-card") : null;
-  if (!card) { root.innerHTML = html; return; }
+  if (!root.children || ![...root.children].some((n) => n.localName === "ha-card")) {
+    root.innerHTML = html;
+    return;
+  }
   const tpl = document.createElement("template");
   tpl.innerHTML = html;
-  const nodes = [...tpl.content.childNodes];
-  const next = nodes.find((n) => n.localName === "ha-card");
-  if (!next) { root.innerHTML = html; return; }
-  for (const a of [...card.attributes]) if (!next.hasAttribute(a.name)) card.removeAttribute(a.name);
-  for (const a of [...next.attributes]) if (card.getAttribute(a.name) !== a.value) card.setAttribute(a.name, a.value);
-  card.replaceChildren(...next.childNodes);
-  for (const n of [...root.childNodes]) if (n !== card && n.localName !== "card-mod") n.remove();
-  const at = nodes.indexOf(next);
-  card.before(...nodes.slice(0, at));
-  card.after(...nodes.slice(at + 1));
+  const ours = (parent) => [...parent.childNodes].filter((n) => n.localName !== "card-mod");
+  const isField = (n) => n.localName === "input" || n.localName === "select" || n.localName === "textarea";
+  const sync = (have, want) => {
+    if (have.nodeType !== want.nodeType || have.localName !== want.localName) { have.replaceWith(want); return; }
+    if (have.nodeType !== 1) { if (have.nodeValue !== want.nodeValue) have.nodeValue = want.nodeValue; return; }
+    if (isField(have)) { if (have.outerHTML !== want.outerHTML) have.replaceWith(want); return; }
+    for (const a of [...have.attributes]) if (!want.hasAttribute(a.name)) have.removeAttribute(a.name);
+    for (const a of [...want.attributes]) if (have.getAttribute(a.name) !== a.value) have.setAttribute(a.name, a.value);
+    children(have, want);
+  };
+  const children = (have, want) => {
+    const next = ours(want);
+    const current = ours(have);
+    next.forEach((w, i) => { if (current[i]) sync(current[i], w); else have.append(w); });
+    for (const extra of current.slice(next.length)) extra.remove();
+  };
+  children(root, tpl.content);
 }
 
 class KuniDeviceCard extends HTMLElement {
