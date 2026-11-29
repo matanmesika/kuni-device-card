@@ -3,7 +3,7 @@
  * Shows the device, the fill level of every loaded scent, and lets you switch
  * scent, power, intensity and the run timer. Only standard HA services are used. */
 const KUNI_DOMAIN = "kuni";
-const KUNI_VERSION = "0.2.3";
+const KUNI_VERSION = "0.2.4";
 // Photo shipped next to the card (HACS installs both into www/community/kuni-device-card/).
 const DEFAULT_PHOTO = "/local/community/kuni-device-card/kuni.webp";
 const BAD_STATES = new Set(["unknown", "unavailable"]);
@@ -129,8 +129,8 @@ function presetLabel(seconds, t) {
   return seconds >= 3600 ? `${seconds / 3600} ${t("hour")}` : `${seconds / 60} ${t("min")}`;
 }
 
-// Extra CSS from the card config. The shadow DOM is rebuilt on every render, which drops
-// card-mod, so the card adds this CSS itself. `</style` is escaped so it cannot end the tag.
+// Extra CSS from the card config, added by the card itself (card-mod works too, since the
+// card keeps its ha-card between renders). `</style` is escaped so it cannot end the tag.
 function extraStyles(config) {
   return typeof config.extra_styles === "string" ? config.extra_styles.replace(/<\/style/gi, "<\\/style") : "";
 }
@@ -217,6 +217,26 @@ const KUNI_STYLES = `
   @media (max-width:420px){ha-card{padding:16px}.device{width:80px;height:104px}.device svg{width:66px;height:92px}.power{width:50px;height:50px}.slot{min-height:122px}.ring,.ring svg{width:56px;height:56px}.step,.chip{font-size:.85rem;padding:6px 2px}}
   @media (prefers-reduced-motion:reduce){ha-card[data-on=true] .device .kuni-mist{animation:none}}
 `;
+
+// Update the card without replacing its <ha-card>. Themes style cards through card-mod,
+// which attaches to the card's ha-card once and keeps its styles in the shadow root;
+// rebuilding the whole shadow root dropped both, so the card lost the theme's glass.
+function paintShadow(root, html) {
+  const card = root.children ? [...root.children].find((n) => n.localName === "ha-card") : null;
+  if (!card) { root.innerHTML = html; return; }
+  const tpl = document.createElement("template");
+  tpl.innerHTML = html;
+  const nodes = [...tpl.content.childNodes];
+  const next = nodes.find((n) => n.localName === "ha-card");
+  if (!next) { root.innerHTML = html; return; }
+  for (const a of [...card.attributes]) if (!next.hasAttribute(a.name)) card.removeAttribute(a.name);
+  for (const a of [...next.attributes]) if (card.getAttribute(a.name) !== a.value) card.setAttribute(a.name, a.value);
+  card.replaceChildren(...next.childNodes);
+  for (const n of [...root.childNodes]) if (n !== card && n.localName !== "card-mod") n.remove();
+  const at = nodes.indexOf(next);
+  card.before(...nodes.slice(0, at));
+  card.after(...nodes.slice(at + 1));
+}
 
 class KuniDeviceCard extends HTMLElement {
   constructor() {
@@ -458,7 +478,7 @@ class KuniDeviceCard extends HTMLElement {
     const html = `<style>${KUNI_STYLES}${extraStyles(this._config)}</style><ha-card dir="${dir}" style="${accent}" data-on="${this._isOn()}" data-pending="${this._pending}">${body}</ha-card>`;
     if (html === this._html) return;
     this._html = html;
-    this.shadowRoot.innerHTML = html;
+    paintShadow(this.shadowRoot, html);
   }
 }
 
