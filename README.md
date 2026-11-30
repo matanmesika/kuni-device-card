@@ -7,11 +7,11 @@ A Home Assistant dashboard card for the **Kuni** scent diffuser, built on the [K
 
 ## Screenshots
 
-Captured from the card with the scents and fill levels of a real Kuni in Home Assistant. The running state (intensity 4, 1:21 left) shows what the card looks like while the diffuser runs.
+Captured from the card with the scents and fill levels of a real Kuni in Home Assistant (version 0.3.0).
 
-| Running | Hebrew | Off |
-| :---: | :---: | :---: |
-| ![Kuni card, running](https://raw.githubusercontent.com/matanmesika/kuni-device-card/main/docs/card-en.webp) | ![Kuni card in Hebrew](https://raw.githubusercontent.com/matanmesika/kuni-device-card/main/docs/card-he.webp) | ![Kuni card, off](https://raw.githubusercontent.com/matanmesika/kuni-device-card/main/docs/card-off.webp) |
+| English | Hebrew |
+| :---: | :---: |
+| ![Kuni card in English](https://raw.githubusercontent.com/matanmesika/kuni-device-card/main/docs/card-en.webp) | ![Kuni card in Hebrew](https://raw.githubusercontent.com/matanmesika/kuni-device-card/main/docs/card-he.webp) |
 
 ## Features
 
