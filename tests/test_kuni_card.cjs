@@ -239,3 +239,26 @@ test('the bundled photo is shown by default; image: none or a custom image repla
   c._config = { language: 'en' }; c._photoFailed = true; c._render();
   assert.doesNotMatch(c.shadowRoot.innerHTML, /class="photo"/);
 });
+
+test('header shows the bundled KUNI logo and the model; logo: none shows the maker, a custom logo replaces it', () => {
+  const c = card();
+  c._device = { ...device, model: 'Kuni Pro', manufacturer: 'Kuni' };
+  c._render();
+  const html = () => c.shadowRoot.innerHTML;
+  assert.match(html(), /<span class="badge img"><img src="data:image\/webp;base64,/);
+  assert.match(html(), /<b>Kuni Pro<\/b>/);
+  c._config = { language: 'en', logo: 'none', model: 'Diffuser' }; c._render();
+  assert.match(html(), /<span class="badge" aria-hidden="true">KUNI<\/span>/);
+  assert.match(html(), /<b>Diffuser<\/b>/);
+  c._config = { language: 'en', logo: '/local/logo.png' }; c._render();
+  assert.match(html(), /<img src="\/local\/logo\.png"/);
+  assert.throws(() => c.setConfig({ logo: 'https://example.com/x.png' }), /logo must be/);
+});
+
+test('section titles carry no side text (the selection is shown on the tiles)', () => {
+  const c = card();
+  c._render();
+  assert.match(c.shadowRoot.innerHTML, /<h3>My scents<\/h3>/);
+  assert.match(c.shadowRoot.innerHTML, /<h3>Intensity<\/h3>/);
+  assert.doesNotMatch(c.shadowRoot.innerHTML, /3 \/ 7/);
+});
