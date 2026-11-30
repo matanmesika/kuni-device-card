@@ -3,7 +3,9 @@
  * Shows the device, the fill level of every loaded scent, and lets you switch
  * scent, power, intensity and the run timer. Only standard HA services are used. */
 const KUNI_DOMAIN = "kuni";
-const KUNI_VERSION = "0.2.5";
+const KUNI_VERSION = "0.3.0";
+// The KUNI logo ships with the card (logo: none shows the maker's name, logo: <url> overrides).
+const KUNI_LOGO = "data:image/webp;base64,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";
 // Photo shipped next to the card (HACS installs both into www/community/kuni-device-card/).
 const DEFAULT_PHOTO = "/local/community/kuni-device-card/kuni.webp";
 const BAD_STATES = new Set(["unknown", "unavailable"]);
@@ -47,7 +49,7 @@ const TEXT = {
     timer: "טיימר", no_timer: "ללא טיימר", left: "נותרו", active: "פעיל", empty: "ריק", low: "כמעט נגמר",
     slot: "קפסולה", turn_on: "הפעלה", turn_off: "כיבוי", select_scent: "בחירת ריח", not_found: "לא נמצא מכשיר Kuni. בחרו מכשיר בהגדרות הכרטיס.",
     registry_error: "לא ניתן לקרוא את רשימת המכשירים.", failed: "הפקודה נכשלה. נסו שוב.", min: "ד׳", hour: "ש׳",
-    editor_device: "מכשיר", editor_name: "שם להצגה", editor_language: "שפה", editor_image: "תמונת המכשיר (‎/local/…‎)", editor_entities: "ישויות (ריק = אוטומטי מהמכשיר)", role_power: "הפעלה", role_scent: "ריח פעיל", role_intensity: "עוצמת פיזור", role_time_left: "זמן נותר", role_slot_1: "קפסולה 1", role_slot_2: "קפסולה 2", role_slot_3: "קפסולה 3", automatic: "אוטומטי", level: "מילוי",
+    editor_device: "מכשיר", editor_name: "שם להצגה", editor_language: "שפה", editor_image: "תמונת המכשיר (‎/local/…‎)", editor_logo: "לוגו היצרן (‎/local/…‎)", editor_model: "דגם", editor_entities: "ישויות (ריק = אוטומטי מהמכשיר)", role_power: "הפעלה", role_scent: "ריח פעיל", role_intensity: "עוצמת פיזור", role_time_left: "זמן נותר", role_slot_1: "קפסולה 1", role_slot_2: "קפסולה 2", role_slot_3: "קפסולה 3", automatic: "אוטומטי", level: "מילוי",
     timer_running: "יכבה בעוד", sending: "שולח…",
   },
   en: {
@@ -55,7 +57,7 @@ const TEXT = {
     timer: "Timer", no_timer: "No timer", left: "left", active: "Active", empty: "Empty", low: "Running low",
     slot: "Slot", turn_on: "Turn on", turn_off: "Turn off", select_scent: "Choose scent", not_found: "No Kuni device found. Pick a device in the card settings.",
     registry_error: "Could not read the device registry.", failed: "The command failed. Please try again.", min: "m", hour: "h",
-    editor_device: "Device", editor_name: "Display name", editor_language: "Language", editor_image: "Device photo (/local/…)", editor_entities: "Entities (empty = found on the device)", role_power: "Power", role_scent: "Current scent", role_intensity: "Intensity", role_time_left: "Time left", role_slot_1: "Slot 1", role_slot_2: "Slot 2", role_slot_3: "Slot 3", automatic: "Automatic", level: "Level",
+    editor_device: "Device", editor_name: "Display name", editor_language: "Language", editor_image: "Device photo (/local/…)", editor_logo: "Maker's logo (/local/…)", editor_model: "Model", editor_entities: "Entities (empty = found on the device)", role_power: "Power", role_scent: "Current scent", role_intensity: "Intensity", role_time_left: "Time left", role_slot_1: "Slot 1", role_slot_2: "Slot 2", role_slot_3: "Slot 3", automatic: "Automatic", level: "Level",
     timer_running: "Turns off in", sending: "Sending…",
   },
 };
@@ -141,6 +143,7 @@ function validateConfig(config) {
   if (config.device_id && typeof config.device_id !== "string") throw new Error("device_id must be a string");
   if (config.extra_styles !== undefined && typeof config.extra_styles !== "string") throw new Error("extra_styles must be a CSS string");
   if (config.image && config.image !== "none" && (typeof config.image !== "string" || !/^\/(?:local|api|hacsfiles)\/[^\s"'<>]+$/.test(config.image))) throw new Error("image must be a /local/, /api/ or /hacsfiles/ URL, or none");
+  if (config.logo && config.logo !== "none" && (typeof config.logo !== "string" || !/^\/(?:local|api|hacsfiles)\/[^\s"'<>]+$/.test(config.logo))) throw new Error("logo must be a /local/, /api/ or /hacsfiles/ URL");
   for (const [role, id] of Object.entries(config.entities || {})) {
     if (!ROLES[role] || typeof id !== "string" || !id.startsWith(`${ROLES[role][0]}.`)) throw new Error(`Invalid entity for ${role}`);
   }
@@ -164,58 +167,71 @@ const DEVICE_ART = `<svg viewBox="0 0 120 160" aria-hidden="true">
 
 const KUNI_STYLES = `
   :host{display:block;color:var(--primary-text-color);font-family:var(--paper-font-body1_-_font-family,system-ui)}
-  ha-card{--kuni-accent:var(--primary-color);display:block;overflow:hidden;padding:20px;box-sizing:border-box;border-radius:var(--ha-card-border-radius,24px)}
-  .hero{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px}
-  .device{position:relative;width:96px;height:120px;display:grid;place-items:center;border-radius:28px;background:color-mix(in srgb,var(--kuni-accent) 10%,var(--secondary-background-color,#f2f2f2))}
-  .device svg{width:80px;height:108px;color:var(--primary-text-color)}
-  .device .photo{width:86%;height:92%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:filter .4s}
+  ha-card{--kuni-accent:var(--primary-color);display:block;overflow:hidden;padding:16px;box-sizing:border-box;border-radius:var(--ha-card-border-radius,24px)}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .head .ttl{flex:1;display:flex;flex-direction:column;min-width:0}
+  .head .ttl>b{font-size:1.05rem;font-weight:700}
+  .head .ttl small,.head .ttl small.status{margin:0;font-size:.82rem;color:var(--secondary-text-color);line-height:1.35}
+  .badge{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;overflow:hidden;background:var(--kuni-accent);color:var(--text-primary-color,#fff);font-size:.62rem;font-weight:800;letter-spacing:.03em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .badge.img{background:none}
+  .badge img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
+  .device{position:relative;width:46px;height:60px;display:flex;align-items:center;justify-content:center;background:none}
+  .device svg{width:44px;height:58px;color:var(--primary-text-color)}
+  .device .photo{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:filter .4s}
   ha-card[data-on=true] .device .photo{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--kuni-accent) 75%,transparent)) drop-shadow(0 6px 10px rgba(0,0,0,.25))}
   .device .kuni-mist{opacity:0;transition:opacity .4s}
   ha-card[data-on=true] .device .kuni-mist{opacity:1}
   ha-card[data-on=false] .kuni-led{opacity:.25}
   @keyframes kuni-breathe{0%,100%{transform:translateY(2px) scale(.92);opacity:.55}50%{transform:translateY(-3px) scale(1.06);opacity:1}}
   .device svg .kuni-mist{transform-origin:60px 18px}
-  .name{font-size:20px;font-weight:600;line-height:1.25;margin:0;word-break:break-word}
+  .name{font-size:15px;font-weight:600;line-height:1.25;margin:0;word-break:break-word}
   .status{margin-top:4px;color:var(--secondary-text-color);font-size:14px;line-height:1.4}
-  .status b{color:var(--kuni-accent);font-weight:600}
+  .status b{color:inherit;font-weight:inherit}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .18s ease,background .15s ease,transform .1s ease}
   button:not(:disabled):hover{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--kuni-accent) 55%,transparent)}
   button:disabled{cursor:default;opacity:.45}
   button:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
-  .power{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--secondary-background-color,#eee);color:var(--secondary-text-color);transition:background .2s,color .2s,box-shadow .2s}
+  .power{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--secondary-background-color,#eee);color:var(--secondary-text-color);transition:background .2s,color .2s,box-shadow .2s}
   .power:not(:disabled):hover{box-shadow:0 8px 22px color-mix(in srgb,var(--kuni-accent) 55%,transparent)}
-  .power ha-icon{--mdc-icon-size:28px}
+  .power ha-icon{--mdc-icon-size:20px}
   ha-card[data-on=true] .power{background:var(--kuni-accent);color:var(--text-primary-color,#fff);box-shadow:0 6px 18px color-mix(in srgb,var(--kuni-accent) 45%,transparent)}
-  h3{font-size:15px;font-weight:600;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  h3 small{font-size:13px;font-weight:400;color:var(--secondary-text-color)}
-  .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .slot{position:relative;display:grid;justify-items:center;gap:6px;padding:14px 6px 12px;border-radius:20px;background:var(--secondary-background-color,#f4f4f4);border:2px solid transparent;min-height:132px;transition:border-color .2s,transform .1s}
+  h3{font-size:13px;font-weight:600;margin:14px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  h3 small{font-size:12px;font-weight:400;color:var(--secondary-text-color)}
+  .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .slot{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 4px 8px;border-radius:16px;background:var(--secondary-background-color,#f4f4f4);border:2px solid transparent;transition:border-color .2s,transform .1s}
   .slot{transition:border-color .2s,transform .15s,box-shadow .18s}
   .slot:not(:disabled):hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--slot-color,var(--kuni-accent)) 60%,transparent);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 18px color-mix(in srgb,var(--slot-color,var(--kuni-accent)) 30%,transparent)}
   .slot:active:not(:disabled){transform:scale(.97)}
   .slot[data-active=true]{border-color:var(--slot-color);background:color-mix(in srgb,var(--slot-color) 12%,var(--secondary-background-color,#f4f4f4))}
-  .ring{position:relative;width:64px;height:64px}
-  .ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+  .ring{position:relative;width:44px;height:44px}
+  .ring svg{width:44px;height:44px;transform:rotate(-90deg)}
   .ring .track{stroke:var(--divider-color,#ddd)}
   .ring .fill{stroke:var(--slot-color);transition:stroke-dashoffset .5s}
   .slot[data-tone=mid] .ring .fill{stroke:var(--warning-color,#f0a020)}
   .slot[data-tone=low] .ring .fill{stroke:var(--error-color,#db4437)}
-  .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:700}
-  .scent{font-size:14px;font-weight:600;text-align:center;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .tag{font-size:11px;padding:2px 8px;border-radius:999px;color:var(--secondary-text-color);background:var(--card-background-color,#fff)}
+  .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .scent{font-size:12.5px;font-weight:600;text-align:center;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .tag{font-size:10px;padding:1px 7px;border-radius:999px;color:var(--secondary-text-color);background:var(--card-background-color,#fff)}
   .slot[data-active=true] .tag{background:var(--slot-color);color:var(--text-primary-color,#fff)}
   .slot[data-tone=low] .tag:not(.on){color:var(--error-color,#db4437)}
   /* intensity and timer: one segmented pill bar */
   .steps,.chips{display:flex;gap:2px;padding:3px;border-radius:999px;box-sizing:border-box;border:1px solid var(--divider-color,rgba(127,127,127,.25));background:var(--secondary-background-color,#f1f1f1)}
-  .step,.chip{flex:1 1 0;min-width:0;padding:7px 4px;border-radius:999px;background:transparent;color:var(--primary-text-color);font-size:.9rem;font-weight:400;white-space:nowrap}
+  .step,.chip{flex:1 1 0;min-width:0;padding:5px 2px;border-radius:999px;background:transparent;color:var(--primary-text-color);font-size:.82rem;font-weight:400;white-space:nowrap}
   .step[data-current=true],.chip[data-selected=true]{background:var(--kuni-accent);color:var(--text-primary-color,#fff);font-weight:500;box-shadow:none}
   .step:not(:disabled):not([data-current=true]):hover,.chip:not(:disabled):not([data-selected=true]):hover{background:color-mix(in srgb,var(--kuni-accent) 14%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.45)}
   .countdown{font-variant-numeric:tabular-nums;color:var(--kuni-accent);font-weight:600}
   .message{margin-top:14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--error-color,#db4437) 12%,transparent);color:var(--error-color,#db4437);font-size:13px}
   .empty{padding:8px 0;color:var(--secondary-text-color)}
   ha-card[data-pending=true] .controls{opacity:.7}
-  @media (max-width:420px){ha-card{padding:16px}.device{width:80px;height:104px}.device svg{width:66px;height:92px}.power{width:50px;height:50px}.slot{min-height:122px}.ring,.ring svg{width:56px;height:56px}.step,.chip{font-size:.85rem;padding:6px 2px}}
+  @media (max-width:420px){ha-card{padding:14px}.power{width:42px;height:42px}.ring,.ring svg{width:40px;height:40px}.step,.chip{font-size:.8rem;padding:5px 2px}}
   @media (prefers-reduced-motion:reduce){ha-card[data-on=true] .device .kuni-mist{animation:none}}
+/* Power button like the JBL card: a thin ring when off; filled with the card's accent and a glow when on. */
+.power{border:1px solid color-mix(in srgb,var(--primary-text-color) 22%,transparent);background:var(--ha-card-background,var(--card-background-color));color:var(--secondary-text-color);box-shadow:none;transition:box-shadow .16s,background .12s,color .12s,border-color .16s,transform .1s}
+.power:not(:disabled):hover{color:var(--kuni-accent);border-color:color-mix(in srgb,var(--kuni-accent) 55%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--kuni-accent) 30%,transparent)}
+ha-card[data-on=true] .power{background:var(--kuni-accent);border-color:var(--kuni-accent);color:var(--text-primary-color,#fff);box-shadow:0 6px 20px color-mix(in srgb,var(--kuni-accent) 55%,transparent)}
+ha-card[data-on=true] .power:not(:disabled):hover{color:var(--text-primary-color,#fff);border-color:var(--kuni-accent);box-shadow:0 8px 26px color-mix(in srgb,var(--kuni-accent) 70%,transparent)}
+.power:not(:disabled):active{transform:scale(.96)}
 `;
 
 // Update the card in place instead of rebuilding it. Themes style cards through card-mod,
@@ -472,15 +488,22 @@ class KuniDeviceCard extends HTMLElement {
       }
       const chips = [`<button class="chip" data-action="timer" data-seconds="0" data-selected="${on && left === 0}" ${disabled}>${t("no_timer")}</button>`]
         .concat(TIMER_PRESETS.map((sec) => `<button class="chip" data-action="timer" data-seconds="${sec}" ${disabled}>${presetLabel(sec, t)}</button>`)).join("");
-      body = `<div class="hero">
+      const model = this._config.model || this._device.model || "Kuni";
+      const maker = this._device.manufacturer || "Kuni";
+      const logo = this._config.logo === "none" ? "" : this._config.logo || KUNI_LOGO;
+      const badge = logo
+        ? `<span class="badge img"><img src="${escapeHTML(logo)}" alt="${escapeHTML(maker)}"></span>`
+        : `<span class="badge" aria-hidden="true">${escapeHTML(maker.toUpperCase().slice(0, 6))}</span>`;
+      body = `<div class="head">${badge}<div class="ttl"><b>${escapeHTML(model)}</b><small class="status">${status}</small></div>
+          <button class="power" data-action="power" aria-label="${on ? t("turn_off") : t("turn_on")}" aria-pressed="${on}" ${disabled || !this._roles.power ? "disabled" : ""}><ha-icon icon="mdi:power"></ha-icon></button></div>
+        <div class="hero">
           <div class="device">${this._photo() ? `<img class="photo" src="${escapeHTML(this._photo())}" alt="">` : DEVICE_ART}</div>
-          <div><p class="name">${escapeHTML(name)}</p><div class="status">${status}</div></div>
-          <button class="power" data-action="power" aria-label="${on ? t("turn_off") : t("turn_on")}" aria-pressed="${on}" ${disabled || !this._roles.power ? "disabled" : ""}><ha-icon icon="mdi:power"></ha-icon></button>
+          <div><p class="name">${escapeHTML(name)}</p></div>
         </div>
         <div class="controls">
-          <h3>${t("scents")}<small>${this._pending ? t("sending") : t("select_scent")}</small></h3>
+          <h3>${t("scents")}</h3>
           <div class="slots">${slotHTML || `<div class="empty">${t("empty")}</div>`}</div>
-          <h3>${t("intensity")}<small>${Number.isFinite(current) ? `${current} / ${max}` : "–"}</small></h3>
+          <h3>${t("intensity")}</h3>
           <div class="steps">${steps.join("")}</div>
           <h3>${t("timer")}<small>${on && left > 0 ? `${t("timer_running")} <span class="countdown">${formatDuration(left, t)}</span>` : ""}</small></h3>
           <div class="chips">${chips}</div>
@@ -534,11 +557,13 @@ class KuniDeviceCardEditor extends HTMLElement {
     if (["INPUT", "SELECT"].includes(this.shadowRoot.activeElement?.tagName)) return;
     const c = this._config;
     const devices = this._devices || [];
-    const html = `<style>:host{display:block}label{display:grid;gap:6px;font-size:13px;margin:12px 0}input,select{font:inherit;color:inherit;background:var(--secondary-background-color);border:1px solid var(--divider-color);border-radius:8px;padding:10px;min-height:44px;box-sizing:border-box;width:100%}</style>
+    const html = `<style>:host{display:block}label{display:grid;gap:6px;font-size:13px;margin:12px 0}input,select{font:inherit;color:inherit;background:var(--secondary-background-color);border:1px solid var(--divider-color);border-radius:8px;padding:10px;min-height:44px;box-sizing:border-box;width:100%}select{color-scheme:${this._hass?.themes?.darkMode ? "dark" : "light"}}option{background-color:var(--dropdown-background-color,var(--primary-background-color));color:var(--dropdown-text-color,var(--primary-text-color))}</style>
       <label>${this._t("editor_device")}<select data-field="device_id"><option value="">${this._t("automatic")}</option>${devices.map((d) => `<option value="${escapeHTML(d.id)}" ${d.id === c.device_id ? "selected" : ""}>${escapeHTML(d.name_by_user || d.name || d.id)}</option>`).join("")}</select></label>
       <label>${this._t("editor_name")}<input data-field="name" value="${escapeHTML(c.name || "")}"></label>
       <label>${this._t("editor_language")}<select data-field="language"><option value="" ${!c.language ? "selected" : ""}>${this._t("automatic")}</option><option value="he" ${c.language === "he" ? "selected" : ""}>עברית</option><option value="en" ${c.language === "en" ? "selected" : ""}>English</option></select></label>
       <label>${this._t("editor_image")}<input data-field="image" value="${escapeHTML(c.image || "")}" placeholder="${DEFAULT_PHOTO}"></label>
+      <label>${this._t("editor_logo")}<input data-field="logo" value="${escapeHTML(c.logo || "")}"></label>
+      <label>${this._t("editor_model")}<input data-field="model" value="${escapeHTML(c.model || "")}"></label>
       <h3 style="font-size:14px;margin:18px 0 4px">${this._t("editor_entities")}</h3>
       ${Object.entries(ROLES).map(([role, [domain]]) => {
         const chosen = c.entities?.[role] || "";
