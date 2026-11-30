@@ -15,11 +15,13 @@ Captured from the card with the scents and fill levels of a real Kuni in Home As
 
 ## Features
 
-- **Device header:** a photo of the diffuser (shipped with the card), its name, on/off state, active scent and a live timer countdown, with a large power button.
+- **Header:** the KUNI logo (shipped with the card), the model, on/off state, active scent and a live timer countdown, with a power button that glows while it runs.
+- **Device row:** a small photo of the diffuser (shipped with the card) and its name.
 - **My scents:** one tile per cartridge with a ring for how much is left (green, amber under 50%, red under 20%). Tap a tile to switch to that scent.
 - **Intensity:** the seven device levels in one segmented bar.
 - **Timer:** no timer, 30 min, 1 h, 2 h or 4 h, using the `kuni.set_timer` service.
-- **Visual editor** for the device, name, language, photo and every entity.
+- **Visual editor** for the device, name, language, photo, logo, model and every entity.
+- Compact layout: about two thirds of the height of earlier versions.
 - Hebrew (right to left) and English, light and dark themes, phone-sized touch targets.
 
 ## Requirements
@@ -79,9 +81,11 @@ entities:
 | --- | --- | --- |
 | `device_id` | automatic | The Kuni device. Needed only with more than one Kuni. |
 | `entity` | — | Any entity of the Kuni, as another way to choose the device. |
-| `name` | device name | Name shown in the header. |
+| `name` | device name | Name shown next to the photo. |
+| `model` | the device's model | Title in the header. |
 | `language` | Home Assistant language | `he` or `en`. |
 | `image` | photo shipped with the card | Your own device photo (`/local/…`, `/api/…` or `/hacsfiles/…`; a transparent background works best), or `none` for the built-in drawing. |
+| `logo` | KUNI logo shipped with the card | Your own logo (`/local/…`, `/api/…` or `/hacsfiles/…`), or `none` for the maker's name in a coloured badge. |
 | `scent_colors` | built-in colours | Colour per scent name, e.g. `{Soft: "#e58fb4"}`. Used for the ring, the active tile and the glow while it runs. |
 | `entities` | automatic | Per-role entity overrides (see below). |
 | `extra_styles` | — | Extra CSS for the card, e.g. `.photo { width: 90px; }`. The card adds it itself on every render, so it works where card-mod can't (the card rebuilds its content). |
@@ -126,6 +130,6 @@ This is an unofficial project, not affiliated with Kuni.
 
 **הגדרה אוטומטית:** `type: custom:kuni-device-card`. הכרטיס מוצא לבד את המכשיר ואת כל הישויות שלו.
 
-**הגדרה ידנית:** בעורך הוויזואלי בוחרים מכשיר, שם, שפה, תמונה (ברירת המחדל היא תמונת המכשיר שמגיעה עם הכרטיס), ואת כל ישות בנפרד (הפעלה, ריח פעיל, עוצמה, זמן נותר, וכל אחת משלוש הקפסולות). מה שנבחר ידנית גובר על הזיהוי האוטומטי.
+**הגדרה ידנית:** בעורך הוויזואלי בוחרים מכשיר, שם, שפה, תמונה (ברירת המחדל היא תמונת המכשיר שמגיעה עם הכרטיס), לוגו (ברירת המחדל: הלוגו של KUNI), דגם, ואת כל ישות בנפרד (הפעלה, ריח פעיל, עוצמה, זמן נותר, וכל אחת משלוש הקפסולות). מה שנבחר ידנית גובר על הזיהוי האוטומטי.
 
 נדרשת האינטגרציה [Kuni](https://github.com/taltaub22/Kuni-HomeAssistant).
