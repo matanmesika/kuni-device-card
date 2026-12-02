@@ -3,7 +3,7 @@
  * Shows the device, the fill level of every loaded scent, and lets you switch
  * scent, power, intensity and the run timer. Only standard HA services are used. */
 const KUNI_DOMAIN = "kuni";
-const KUNI_VERSION = "0.3.4";
+const KUNI_VERSION = "0.3.5";
 // The KUNI logo ships with the card (logo: none shows the maker's name, logo: <url> overrides).
 const KUNI_LOGO = "data:image/webp;base64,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";
 // Photo shipped next to the card (HACS installs both into www/community/kuni-device-card/).
@@ -172,6 +172,8 @@ const KUNI_STYLES = `
   .head .ttl{flex:1;display:flex;flex-direction:column;min-width:0}
   .head .ttl>b{font-size:1.05rem;font-weight:700}
   .head .ttl small,.head .ttl small.status{margin:0;font-size:.82rem;color:var(--secondary-text-color);line-height:1.35}
+  /* Parts of the line under the name open their entity. */
+  .lnk{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .15s,box-shadow .15s}.lnk:hover{background:color-mix(in srgb,var(--kuni-accent,var(--primary-color)) 16%,transparent)}
   .badge{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;overflow:hidden;background:var(--kuni-accent);color:var(--text-primary-color,#fff);font-size:.62rem;font-weight:800;letter-spacing:.03em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
   .badge.img{background:none}
   .badge img{width:100%;height:100%;object-fit:cover;display:block}
@@ -277,6 +279,7 @@ class KuniDeviceCard extends HTMLElement {
     this._message = "";
     this._generation = 0;
     this.shadowRoot.addEventListener("click", (event) => this._click(event));
+    this.shadowRoot.addEventListener("keydown", (event) => { const el = event.target; if ((event.key === "Enter" || event.key === " ") && el?.dataset?.more) { event.preventDefault(); el.click(); } });
     // Never swap the DOM between pointerdown and click, or the tap is lost.
     this.shadowRoot.addEventListener("pointerdown", () => {
       this._holding = true;
@@ -414,6 +417,11 @@ class KuniDeviceCard extends HTMLElement {
     }
   }
   _click(event) {
+    const more = event.target?.closest?.("[data-more]");
+    if (more?.dataset?.more) {
+      this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: more.dataset.more }, bubbles: true, composed: true }));
+      return;
+    }
     const target = event.target?.closest?.("button");
     if (!target || target.disabled) return;
     const d = target.dataset;
@@ -464,10 +472,12 @@ class KuniDeviceCard extends HTMLElement {
       const max = Number(intensity?.attributes?.max ?? 7);
       const left = this._timeLeft();
       const name = this._config.name || this._device.name_by_user || this._device.name || "Kuni";
-      const status = !available ? t("unavailable") : [
-        `<b>${on ? t("on") : t("off")}</b>`,
-        active ? escapeHTML(active.name) : "",
-        on && left > 0 ? `${t("left")} <span class="countdown">${formatDuration(left, t)}</span>` : "",
+      // Each part of the line under the name opens its own entity: the power switch, the scent, the time left.
+      const link = (id, html) => id ? `<span class="lnk" role="button" tabindex="0" data-more="${escapeHTML(id)}">${html}</span>` : html;
+      const status = !available ? link(this._roles.power, t("unavailable")) : [
+        link(this._roles.power, `<b>${on ? t("on") : t("off")}</b>`),
+        active ? link(this._roles.scent, escapeHTML(active.name)) : "",
+        on && left > 0 ? link(this._roles.time_left, `${t("left")} <span class="countdown">${formatDuration(left, t)}</span>`) : "",
       ].filter(Boolean).join(" · ");
       const disabled = !available ? "disabled" : "";
       const circumference = 2 * Math.PI * 27;
@@ -589,6 +599,9 @@ console.info(`%c KUNI-DEVICE-CARD %c ${KUNI_VERSION} `, "background:#b48ad8;colo
   const TAG = 'kuni-device-card';
   // Hover: anything you can tap gets a soft shadow and a ring in the card's own accent; tabs too.
   const CSS = `
+    /* The logo in the header opens the device's page in Settings. */
+    :is(.head, header) .badge { cursor: pointer; transition: box-shadow .2s ease; }
+    :is(.head, header) .badge:hover { box-shadow: var(--card-glow); }
     /* An icon keeps its place while it loads, so the text beside it never gets narrower afterwards. */
     ha-icon:not([hidden]) { min-width: var(--mdc-icon-size, 24px); min-height: var(--mdc-icon-size, 24px); }
     :host { --card-glow: 0 6px 18px rgba(0,0,0,.35), 0 0 0 1px color-mix(in srgb, var(--kuni-accent, var(--primary-color)) 45%, transparent); }
@@ -611,26 +624,89 @@ console.info(`%c KUNI-DEVICE-CARD %c ${KUNI_VERSION} `, "background:#b48ad8;colo
     const own = [...el.classList].filter((c) => !STATE.test(c)).sort().join('.');
     const box = el.parentElement?.closest('[class]');
     const where = box ? [...box.classList].filter((c) => !STATE.test(c)).sort().join('.') : '';
-    return `${el.localName}.${own}<${box?.localName ?? ''}.${where}`;
+    // Labels share a size within one section (tab) of a card, not across sections.
+    return `${el.closest('[data-section]')?.dataset.section ?? ''}|${el.localName}.${own}<${box?.localName ?? ''}.${where}`;
   };
-  const fit = (root, sizes) => {
+  // Whether an element is a label that can be cut with "…" is looked up once per element.
+  const LABEL = new WeakMap();
+  const isLabel = (el) => {
+    let v = LABEL.get(el);
+    if (v === undefined) { v = getComputedStyle(el).textOverflow === 'ellipsis'; LABEL.set(el, v); }
+    return v;
+  };
+  // s: { sizes, bases, outliers } per card. Only groups that are new or have a label cut are measured again,
+  // so a redraw that changes a few values costs one layout, not a few per group.
+  const fit = (root, s) => {
     const groups = new Map();
     for (const el of root.querySelectorAll('*')) {
       if (el.style.fontSize && el.dataset.fit === undefined) continue;
-      if (!el.clientWidth || getComputedStyle(el).textOverflow !== 'ellipsis') continue;
+      if (!el.clientWidth || !isLabel(el)) continue;
       const key = kind(el);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(el);
     }
+    // 1) Writes only: a new label in a group that already has its size takes it straight away.
     for (const [key, els] of groups) {
+      const size = s.sizes.get(key), base = s.bases.get(key);
+      if (size === undefined || base === undefined) continue;
+      for (const el of els) if (el.dataset.fit === undefined) { el.style.fontSize = size < base ? `${size}px` : ''; el.dataset.fit = ''; }
+    }
+    // 2) Reads only: which groups are new, or have a label that is cut now (other than one too long at any size).
+    const todo = [...groups].filter(([key, els]) => !s.sizes.has(key)
+      || els.some((el) => el.scrollWidth > el.clientWidth && !s.outliers.get(key)?.has(el.textContent)));
+    // 3) Only those are fitted again.
+    for (const [key, els] of todo) {
       els.forEach((el) => { el.style.fontSize = ''; });
       const base = parseFloat(getComputedStyle(els[0]).fontSize);
-      let size = Math.min(sizes.get(key) ?? base, base);
+      let size = Math.min(s.sizes.get(key) ?? base, base);
       const set = () => els.forEach((el) => { el.style.fontSize = size < base ? `${size}px` : ''; el.dataset.fit = ''; });
-      set();
-      while (els.some((el) => el.scrollWidth > el.clientWidth) && size > base * 0.75) { size -= 0.5; set(); }
-      sizes.set(key, size);
+      // A label too long to fit even at the smallest size is cut with "…" instead, and doesn't make the others smaller.
+      const keep = size;
+      size = base * 0.75; set();
+      const fitting = els.filter((el) => el.scrollWidth <= el.clientWidth);
+      s.outliers.set(key, new Set(els.filter((el) => !fitting.includes(el)).map((el) => el.textContent)));
+      size = keep; set();
+      while (fitting.some((el) => el.scrollWidth > el.clientWidth) && size > base * 0.75) { size -= 0.5; set(); }
+      s.sizes.set(key, size); s.bases.set(key, base);
     }
+  };
+  // A link to this card (…?card=<tag>, and &entity=<id> when the page has more than one) scrolls to it and
+  // makes it glow once; the dashboard's pop-ups use it to jump to a device's own page.
+  const focus = (card) => {
+    const q = new URLSearchParams(location.search);
+    if (q.get('card') !== TAG) return;
+    const want = q.get('entity');
+    if (want && card._config?.entity !== want) return;
+    setTimeout(() => {
+      if (!card.isConnected) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const ring = 'color-mix(in srgb, var(--primary-color) 70%, transparent)';
+      card.animate([{ boxShadow: '0 0 0 0 transparent' }, { boxShadow: `0 0 0 3px ${ring}`, offset: 0.25 }, { boxShadow: `0 0 0 3px ${ring}`, offset: 0.7 }, { boxShadow: '0 0 0 0 transparent' }], { duration: 2200, easing: 'ease-out' });
+      q.delete('card'); q.delete('entity');
+      history.replaceState(history.state, '', `${location.pathname}${q.toString() ? `?${q}` : ''}${location.hash}`);
+    }, 450);
+  };
+  // Tapping the logo in the header opens the device's page in Settings (its integration, entities and logs).
+  const deviceOf = (card) => {
+    const direct = card._dev?.id ?? card._device?.id;
+    if (direct) return direct;
+    const entities = (card._hass ?? card.hass)?.entities ?? {};
+    const ids = [];
+    const take = (v) => { if (typeof v === 'string' && /^[a-z_]+\.[a-z0-9_]+$/.test(v) && !ids.includes(v)) ids.push(v); };
+    for (const src of [card._entity, card._config?.entity, card._config, card._c, card._roles, card._map, card._entities]) {
+      if (src && typeof src === 'object') Object.values(src).forEach(take); else take(src);
+    }
+    return ids.map((id) => entities[id]?.device_id).find(Boolean);
+  };
+  const openDevice = (card, ev) => {
+    const badge = ev.composedPath().find((el) => el instanceof Element && el.classList.contains('badge') && el.closest('.head, header'));
+    // A card can name its own page (the Raspberry Pi card opens the hardware page); otherwise the device's page.
+    const id = badge && !card._logoPath && deviceOf(card);
+    const path = badge && (card._logoPath ?? (id ? `/config/devices/device/${id}` : undefined));
+    if (!path) return;
+    ev.stopPropagation();
+    history.pushState(null, '', path);
+    window.dispatchEvent(new CustomEvent('location-changed', { detail: { replace: false } }));
   };
   const setup = (card) => {
     const root = card.shadowRoot;
@@ -638,15 +714,22 @@ console.info(`%c KUNI-DEVICE-CARD %c ${KUNI_VERSION} `, "background:#b48ad8;colo
     card.__shared = true;
     const s = style();
     if (s && !root.adoptedStyleSheets.includes(s)) root.adoptedStyleSheets = [...root.adoptedStyleSheets, s];
-    // New text is fitted before the browser draws it, so a label never shows big and then shrinks;
-    // a new card width starts the sizes over, a moment after the resize.
-    const sizes = new Map();
-    let timer;
-    const later = () => { clearTimeout(timer); timer = setTimeout(() => { sizes.clear(); fit(root, sizes); }, 100); };
-    card.__sharedObs = [new MutationObserver(() => { fit(root, sizes); requestAnimationFrame(() => fit(root, sizes)); }), new ResizeObserver(later)];
+    // New text is fitted before the browser draws it, so a label never shows big and then shrinks.
+    // A new card width (the dashboard laying itself out while it loads, a turned phone) starts the sizes over
+    // straight away, also before the browser draws, and so does the font finishing loading.
+    const sizes = { sizes: new Map(), bases: new Map(), outliers: new Map() };
+    const later = () => { sizes.sizes.clear(); sizes.bases.clear(); sizes.outliers.clear(); fit(root, sizes); };
+    // The second look, a frame later, catches an icon or font that finished loading; it only measures what changed.
+    let next = 0;
+    card.__sharedObs = [new MutationObserver(() => { fit(root, sizes); cancelAnimationFrame(next); next = requestAnimationFrame(() => fit(root, sizes)); }), new ResizeObserver(later)];
     card.__sharedObs[0].observe(root, { childList: true, subtree: true, characterData: true });
     card.__sharedObs[1].observe(card);
     later();
+    document.fonts?.ready?.then(() => { if (card.isConnected) later(); });
+    card.__focus = () => focus(card);
+    window.addEventListener('location-changed', card.__focus);
+    focus(card);
+    if (!root.__deviceLink) { root.__deviceLink = true; root.addEventListener('click', (ev) => openDevice(card, ev)); }
     return true;
   };
   const patch = (C) => {
@@ -661,6 +744,7 @@ console.info(`%c KUNI-DEVICE-CARD %c ${KUNI_VERSION} `, "background:#b48ad8;colo
     };
     C.prototype.disconnectedCallback = function (...args) {
       this.__sharedObs?.forEach((o) => o.disconnect());
+      if (this.__focus) window.removeEventListener('location-changed', this.__focus);
       this.__shared = false;
       return disconnected?.apply(this, args);
     };
