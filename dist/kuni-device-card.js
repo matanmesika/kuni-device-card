@@ -17,7 +17,7 @@ const quickRegistry = async (hass, domain) => {
   }
   return Promise.all([hass.callWS({ type: "config/device_registry/list" }), hass.callWS({ type: "config/entity_registry/list" })]);
 };
-const KUNI_VERSION = "0.3.9";
+const KUNI_VERSION = "0.3.10";
 // The KUNI logo ships with the card (logo: none shows the maker's name, logo: <url> overrides).
 const KUNI_LOGO = "data:image/webp;base64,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";
 // Photo shipped next to the card (HACS installs both into www/community/kuni-device-card/).
@@ -184,11 +184,11 @@ const KUNI_STYLES = `
   ha-card{--kuni-accent:var(--primary-color);display:block;overflow:hidden;padding:16px;box-sizing:border-box;border-radius:var(--ha-card-border-radius,24px)}
   .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .head .ttl{flex:1;display:flex;flex-direction:column;min-width:0}
-  .head .ttl>b{font-size:1.05rem;font-weight:700}
-  .head .ttl small,.head .ttl small.status{margin:0;font-size:.82rem;color:var(--secondary-text-color);line-height:1.35}
+  .head .ttl>b{font-size:var(--card-title-size, 1.1rem);font-weight:var(--card-title-weight, 500)}
+  .head .ttl small,.head .ttl small.status{margin:0;font-size:var(--card-sub-size, .85rem);color:var(--secondary-text-color);line-height:1.35}
   /* Parts of the line under the name open their entity. */
   .lnk{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .15s,box-shadow .15s}.lnk:hover{background:color-mix(in srgb,var(--kuni-accent,var(--primary-color)) 16%,transparent)}
-  .badge{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;overflow:hidden;background:var(--kuni-accent);color:var(--text-primary-color,#fff);font-size:.62rem;font-weight:800;letter-spacing:.03em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .badge{width:40px;height:40px;flex:none;border-radius:var(--card-badge-radius, 10px);display:grid;place-items:center;overflow:hidden;background:var(--kuni-accent);color:var(--text-primary-color,#fff);font-size:.62rem;font-weight:800;letter-spacing:.03em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
   .badge.img{background:none}
   .badge img{width:100%;height:100%;object-fit:cover;display:block}
   .hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
@@ -204,16 +204,12 @@ const KUNI_STYLES = `
   .status{margin-top:4px;color:var(--secondary-text-color);font-size:14px;line-height:1.4}
   .status b{color:inherit;font-weight:inherit}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .18s ease,background .15s ease,transform .1s ease}
-  button:not(:disabled):hover{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--kuni-accent) 55%,transparent)}
   button:disabled{cursor:default;opacity:.45}
-  button:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
-  .power{width:42px; height:42px; border-radius:50%; display:grid; place-items:center}
   .power ha-icon{--mdc-icon-size:20px}
   h3{font-size:13px;font-weight:600;margin:14px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   h3 small{font-size:12px;font-weight:400;color:var(--secondary-text-color)}
   .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .slot{position:relative; display:grid; justify-items:center; gap:4px; padding:10px 4px 8px; border-radius:16px; background:var(--secondary-background-color,#f4f4f4); border:2px solid transparent}
-  .slot{transition:border-color .2s,transform .15s,box-shadow .18s}
+  .slot{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 4px 8px;border-radius:16px;background:var(--secondary-background-color,#f4f4f4);border:2px solid transparent;transition:border-color .2s,transform .15s,box-shadow .18s}
   .slot:not(:disabled):hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--slot-color,var(--kuni-accent)) 60%,transparent);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 18px color-mix(in srgb,var(--slot-color,var(--kuni-accent)) 30%,transparent)}
   .slot:active:not(:disabled){transform:scale(.97)}
   .slot[data-active=true]{border-color:var(--slot-color);background:color-mix(in srgb,var(--slot-color) 12%,var(--secondary-background-color,#f4f4f4))}
@@ -228,11 +224,12 @@ const KUNI_STYLES = `
   .tag{font-size:10px;padding:1px 7px;border-radius:999px;color:var(--secondary-text-color);background:var(--card-background-color,#fff)}
   .slot[data-active=true] .tag{background:var(--slot-color);color:var(--text-primary-color,#fff)}
   .slot[data-tone=low] .tag:not(.on){color:var(--error-color,#db4437)}
+  /* Same alert look as the other cards: a light tint of the alert colour over the whole tile. */
+  .slot.slot[data-tone=low]{background-image:linear-gradient(color-mix(in srgb,var(--error-color,#db4437) 16%,transparent),color-mix(in srgb,var(--error-color,#db4437) 16%,transparent))}
   /* intensity and timer: one segmented pill bar */
   .steps,.chips{display:flex;gap:2px;padding:3px;border-radius:999px;box-sizing:border-box;border:1px solid var(--divider-color,rgba(127,127,127,.25));background:var(--secondary-background-color,#f1f1f1)}
   .step,.chip{flex:1 1 0;min-width:0;padding:5px 2px;border-radius:999px;background:transparent;color:var(--primary-text-color);font-size:.82rem;font-weight:400;white-space:nowrap}
-  .step[data-current=true],.chip[data-selected=true]{background:var(--kuni-accent);color:var(--text-primary-color,#fff);font-weight:500;box-shadow:none}
-  .step:not(:disabled):not([data-current=true]):hover,.chip:not(:disabled):not([data-selected=true]):hover{background:color-mix(in srgb,var(--kuni-accent) 14%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .step[data-current=true],.chip[data-selected=true]{background:var(--pick-bg);color:var(--pick-fg);box-shadow:var(--pick-ring);font-weight:600}
   .countdown{font-variant-numeric:tabular-nums;color:var(--kuni-accent);font-weight:600}
   .message{margin-top:14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--error-color,#db4437) 12%,transparent);color:var(--error-color,#db4437);font-size:13px}
   .empty{padding:8px 0;color:var(--secondary-text-color)}
@@ -240,7 +237,7 @@ const KUNI_STYLES = `
   @media (max-width:420px){ha-card{padding:14px}.power{width:42px;height:42px}.ring,.ring svg{width:40px;height:40px}.step,.chip{font-size:.8rem;padding:5px 2px}}
   @media (prefers-reduced-motion:reduce){ha-card[data-on=true] .device .kuni-mist{animation:none}}
 /* Power button like the JBL card: a thin ring when off; filled with the card's accent and a glow when on. */
-.power{border:1px solid color-mix(in srgb,var(--primary-text-color) 22%,transparent);background:var(--ha-card-background,var(--card-background-color));color:var(--secondary-text-color);box-shadow:none;transition:box-shadow .16s,background .12s,color .12s,border-color .16s,transform .1s}
+.power{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--primary-text-color) 22%,transparent);background:var(--ha-card-background,var(--card-background-color));color:var(--secondary-text-color);box-shadow:none;transition:box-shadow .16s,background .12s,color .12s,border-color .16s,transform .1s}
 .power:not(:disabled):hover{color:var(--kuni-accent);border-color:color-mix(in srgb,var(--kuni-accent) 55%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--kuni-accent) 30%,transparent)}
 ha-card[data-on=true] .power{background:var(--kuni-accent);border-color:var(--kuni-accent);color:var(--text-primary-color,#fff);box-shadow:0 6px 20px color-mix(in srgb,var(--kuni-accent) 55%,transparent)}
 ha-card[data-on=true] .power:not(:disabled):hover{color:var(--text-primary-color,#fff);border-color:var(--kuni-accent);box-shadow:0 8px 26px color-mix(in srgb,var(--kuni-accent) 70%,transparent)}
@@ -608,14 +605,20 @@ console.info(`%c KUNI-DEVICE-CARD %c ${KUNI_VERSION} `, "background:#b48ad8;colo
   const TAG = 'kuni-device-card';
   // Hover: anything you can tap gets a soft shadow and a ring in the card's own accent; tabs too.
   const CSS = `
+    /* The shared design rules of these cards (one template for all of them):
+       hover: --card-hover (a glow in the card's colour, a ring and a light fill); keyboard focus: the same ring;
+       selected (a chosen tab, mode, option or day): --pick-bg / --pick-fg / --pick-ring, a light tint and ring in the card's colour;
+       header: the logo 40px with --card-badge-radius corners, the title --card-title-size / --card-title-weight, the line under it --card-sub-size. */
     /* The logo in the header opens the device's page in Settings. */
     :is(.head, header) .badge { cursor: pointer; transition: box-shadow .2s ease; }
-    :is(.head, header) .badge:hover { box-shadow: var(--card-glow); }
+    :is(.head, header) .badge:hover { box-shadow: var(--card-hover); }
     /* An icon keeps its place while it loads, so the text beside it never gets narrower afterwards. */
     ha-icon:not([hidden]) { min-width: var(--mdc-icon-size, 24px); min-height: var(--mdc-icon-size, 24px); }
-    :host { --card-glow: 0 6px 18px rgba(0,0,0,.35), 0 0 0 1px color-mix(in srgb, var(--kuni-accent, var(--primary-color)) 45%, transparent); }
-    :where(button, [role="button"], [role="tab"], select, a[href]) { transition: box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
-    :where(button, [role="button"], [role="tab"], select, a[href]):not(:disabled):not([disabled]):hover { box-shadow: var(--card-glow); }
+    :host { --card-glow: 0 4px 14px color-mix(in srgb, var(--kuni-accent, var(--primary-color)) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--kuni-accent, var(--primary-color)) 45%, transparent); --card-hover: var(--card-glow), inset 0 0 0 999px color-mix(in srgb, var(--primary-text-color) 6%, transparent); --pick-bg: color-mix(in srgb, var(--kuni-accent, var(--primary-color)) 20%, transparent); --pick-fg: color-mix(in srgb, var(--kuni-accent, var(--primary-color)) 65%, var(--primary-text-color)); --pick-ring: inset 0 0 0 1px color-mix(in srgb, var(--kuni-accent, var(--primary-color)) 45%, transparent); --card-title-size: 1.1rem; --card-title-weight: 500; --card-sub-size: .85rem; --card-badge-radius: 10px; }
+    :where(button, [role="button"], [role="tab"], select, a[href]) { -webkit-tap-highlight-color: transparent; transition: box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
+    :where(button, [role="button"], [role="tab"], select, a[href]):not(:disabled):not([disabled]):hover { box-shadow: var(--card-hover); }
+    /* Keyboard focus: the same ring on every card. */
+    :where(button, [role="button"], [role="tab"], select, input, summary, a[href]):focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
   `;
   let sheet;
   const style = () => {
