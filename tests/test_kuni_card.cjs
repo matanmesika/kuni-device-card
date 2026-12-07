@@ -262,3 +262,12 @@ test('section titles carry no side text (the selection is shown on the tiles)', 
   assert.match(c.shadowRoot.innerHTML, /<h3>Intensity<\/h3>/);
   assert.doesNotMatch(c.shadowRoot.innerHTML, /3 \/ 7/);
 });
+
+test('the timer tile knows the timer length: the device value, or a newer tap from the card', () => {
+  const tt = get('timerTotal');
+  const s = st('7200', {}, { last_updated: '2026-11-22T10:00:00Z' });
+  assert.equal(tt(s), 7200);
+  assert.equal(tt(s, { seconds: 1800, at: Date.parse('2026-11-22T10:15:00Z') }), 1800);
+  assert.equal(tt(st('1', {}, { last_updated: '2026-11-22T10:00:00Z' })), 0);
+  assert.equal(tt(st('unavailable')), 0);
+});
