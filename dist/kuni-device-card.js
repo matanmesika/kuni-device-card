@@ -17,7 +17,7 @@ const quickRegistry = async (hass, domain) => {
   }
   return Promise.all([hass.callWS({ type: "config/device_registry/list" }), hass.callWS({ type: "config/entity_registry/list" })]);
 };
-const KUNI_VERSION = "0.3.11";
+const KUNI_VERSION = "0.3.12";
 // The KUNI logo ships with the card (logo: none shows the maker's name, logo: <url> overrides).
 const KUNI_LOGO = "data:image/webp;base64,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";
 // Photo shipped next to the card (HACS installs both into www/community/kuni-device-card/).
@@ -132,6 +132,15 @@ function remainingSeconds(state, now = Date.now(), local) {
   return Math.max(0, Math.round(value - elapsed));
 }
 
+// The duration the running timer was set to (same sources as remainingSeconds).
+function timerTotal(state, local) {
+  if (!state || BAD_STATES.has(state.state)) return 0;
+  const value = Number(state.state);
+  const stamp = Date.parse(state.last_updated || state.last_reported || "");
+  if (local && local.seconds > 0 && (!Number.isFinite(stamp) || local.at > stamp)) return local.seconds;
+  return Number.isFinite(value) && value > 1 ? value : 0;
+}
+
 function formatDuration(seconds, t) {
   const s = Math.max(0, Math.round(seconds));
   const h = Math.floor(s / 3600);
@@ -192,8 +201,8 @@ const KUNI_STYLES = `
   .badge.img{background:none}
   .badge img{width:100%;height:100%;object-fit:cover;display:block}
   .hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
-  .device{position:relative;width:46px;height:60px;display:flex;align-items:center;justify-content:center;background:none}
-  .device svg{width:44px;height:58px;color:var(--primary-text-color)}
+  .device{position:relative;width:76px;height:100px;display:flex;align-items:center;justify-content:center;background:none}
+  .device svg{width:72px;height:96px;color:var(--primary-text-color)}
   .device .photo{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:filter .4s}
   .device .kuni-mist{opacity:0;transition:opacity .4s}
   ha-card[data-on=true] .device .kuni-mist{opacity:1}
@@ -201,6 +210,14 @@ const KUNI_STYLES = `
   @keyframes kuni-breathe{0%,100%{transform:translateY(2px) scale(.92);opacity:.55}50%{transform:translateY(-3px) scale(1.06);opacity:1}}
   .device svg .kuni-mist{transform-origin:60px 18px}
   .name{font-size:15px;font-weight:600;line-height:1.25;margin:0;word-break:break-word}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+  .tile{min-width:0;text-align:start;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--primary-text-color) 6%,transparent);cursor:pointer;transition:background .15s}
+  .tile:hover{background:color-mix(in srgb,var(--kuni-accent) 14%,transparent)}
+  .tile small{display:flex;align-items:center;gap:4px;color:var(--secondary-text-color);font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden}
+  .tile small ha-icon{--mdc-icon-size:14px}
+  .tile b{display:block;margin-top:2px;font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile.tscent b{color:var(--tile-color,var(--primary-text-color))}
+  .tile.on b{color:var(--kuni-accent)}
   .status{margin-top:4px;color:var(--secondary-text-color);font-size:14px;line-height:1.4}
   .status b{color:inherit;font-weight:inherit}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .18s ease,background .15s ease,transform .1s ease}
@@ -483,9 +500,11 @@ class KuniDeviceCard extends HTMLElement {
       const status = !available ? link(this._roles.power, t("unavailable")) : [
         link(this._roles.power, `<b>${on ? t("on") : t("off")}</b>`),
         active ? link(this._roles.scent, escapeHTML(active.name)) : "",
-        on && left > 0 ? link(this._roles.time_left, `${t("left")} <span class="countdown">${formatDuration(left, t)}</span>`) : "",
       ].filter(Boolean).join(" · ");
       const disabled = !available ? "disabled" : "";
+      // Tiles next to the device: what is chosen right now (scent, intensity, timer length).
+      const total = on && left > 0 ? timerTotal(this._state("time_left"), this._timerSet) : 0;
+      const tile = (role, icon, label, value, cls = "", style = "") => `<div class="tile ${cls}"${style}${this._roles[role] ? ` role="button" tabindex="0" data-more="${escapeHTML(this._roles[role])}"` : ""}><small><ha-icon icon="${icon}"></ha-icon>${label}</small><b>${value}</b></div>`;
       const circumference = 2 * Math.PI * 27;
       const slotHTML = slots.map((s) => {
         const pct = Number.isFinite(s.level) ? Math.round(s.level) : null;
@@ -514,7 +533,11 @@ class KuniDeviceCard extends HTMLElement {
           <button class="power" data-action="power" aria-label="${on ? t("turn_off") : t("turn_on")}" aria-pressed="${on}" ${disabled || !this._roles.power ? "disabled" : ""}><ha-icon icon="mdi:power"></ha-icon></button></div>
         <div class="hero">
           <div class="device">${this._photo() ? `<img class="photo" src="${escapeHTML(this._photo())}" alt="">` : DEVICE_ART}</div>
-          <div><p class="name">${escapeHTML(name)}</p></div>
+          <div class="tiles">
+            ${tile("scent", "mdi:scent", t("role_scent"), active ? escapeHTML(active.name) : t("empty"), "tscent", active ? ` style="--tile-color:${escapeHTML(active.color)}"` : "")}
+            ${tile("intensity", "mdi:weather-windy", t("intensity"), Number.isFinite(current) ? current : "–")}
+            ${tile("time_left", "mdi:timer-outline", t("timer"), total > 0 ? presetLabel(total, t) : t("no_timer"), total > 0 ? "on" : "")}
+          </div>
         </div>
         <div class="controls">
           <h3>${t("scents")}</h3>
