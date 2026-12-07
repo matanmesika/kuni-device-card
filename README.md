@@ -1,13 +1,13 @@
 # Kuni Device Card
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=matanmesika&repository=kuni-device-card&category=plugin)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=matanmesika&repository=kuni-device-card&category=plugin)
 [![Release](https://img.shields.io/github/v/release/matanmesika/kuni-device-card)](https://github.com/matanmesika/kuni-device-card/releases/latest)
 
 A Home Assistant dashboard card for the **Kuni** scent diffuser, built on the [Kuni integration](https://github.com/taltaub22/Kuni-HomeAssistant). Power, scent, intensity and timer in one card, in English or Hebrew.
 
 ## Screenshots
 
-Captured from the card with the scents and fill levels of a real Kuni in Home Assistant (version 0.3.0).
+Captured from the card with the scents and fill levels of a real Kuni in Home Assistant (version 0.3.13, phone width).
 
 | English | Hebrew |
 | :---: | :---: |
@@ -15,11 +15,11 @@ Captured from the card with the scents and fill levels of a real Kuni in Home As
 
 ## Features
 
-- **Header:** the KUNI logo (shipped with the card), the model, on/off state, active scent and a live timer countdown, with a power button that glows while it runs.
-- **Device row:** a small photo of the diffuser (shipped with the card) and its name.
+- **Header:** the KUNI logo (shipped with the card), the model, on/off state and active scent, with a power button that glows while it runs.
+- **Device row:** a photo of the diffuser (shipped with the card) with three tiles for what is chosen now: the active scent (in its colour), the intensity and the timer length. Tap a tile to open its entity. On a narrow card (phone) the tiles stack as rows.
 - **My scents:** one tile per cartridge with a ring for how much is left (green, amber under 50%, red under 20%). Tap a tile to switch to that scent.
 - **Intensity:** the seven device levels in one segmented bar.
-- **Timer:** no timer, 30 min, 1 h, 2 h or 4 h, using the `kuni.set_timer` service.
+- **Timer:** no timer, 30 min, 1 h, 2 h or 4 h, using the `kuni.set_timer` service, with a live countdown next to the title.
 - **Visual editor** for the device, name, language, photo, logo, model and every entity.
 - Compact layout: about two thirds of the height of earlier versions.
 - Hebrew (right to left) and English, light and dark themes, phone-sized touch targets.
@@ -32,11 +32,14 @@ The **[Kuni integration](https://github.com/taltaub22/Kuni-HomeAssistant)**, ins
 
 ### HACS (recommended)
 
+Kuni Device Card is in the default HACS catalog.
+
 [![Open your Home Assistant instance and open a repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=matanmesika&repository=kuni-device-card&category=plugin)
 
-1. Click the button above, or in **HACS → ⋮ → Custom repositories** add `https://github.com/matanmesika/kuni-device-card` with type **Dashboard**.
-2. Find **Kuni Device Card** and choose **Download**.
-3. Reload the browser (on the phone app: close and reopen it).
+1. Open **HACS**, search for **Kuni Device Card** (or click the button above) and choose **Download**.
+2. Reload the browser (on the phone app: close and reopen it).
+
+If it doesn't show up in the search yet, add it as a custom repository instead: **HACS → ⋮ → Custom repositories**, add `https://github.com/matanmesika/kuni-device-card` with type **Dashboard**, then download it as above.
 
 ### Manual
 
