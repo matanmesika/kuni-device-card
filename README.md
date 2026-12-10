@@ -43,7 +43,7 @@ If it doesn't show up in the search yet, add it as a custom repository instead: 
 
 ### Manual
 
-Copy `dist/kuni-device-card.js` and `dist/kuni.webp` to `<config>/www/community/kuni-device-card/`, then add `/local/community/kuni-device-card/kuni-device-card.js` as a **JavaScript module** under **Settings → Dashboards → ⋮ → Resources**.
+Copy `dist/kuni-device-card.js` to `<config>/www/community/kuni-device-card/` (the Kuni picture is built into it), then add `/local/community/kuni-device-card/kuni-device-card.js` as a **JavaScript module** under **Settings → Dashboards → ⋮ → Resources**.
 
 ## Setup
 
