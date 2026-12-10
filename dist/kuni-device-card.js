@@ -17,11 +17,12 @@ const quickRegistry = async (hass, domain) => {
   }
   return Promise.all([hass.callWS({ type: "config/device_registry/list" }), hass.callWS({ type: "config/entity_registry/list" })]);
 };
-const KUNI_VERSION = "0.3.13";
+const KUNI_VERSION = "0.3.14";
 // The KUNI logo ships with the card (logo: none shows the maker's name, logo: <url> overrides).
 const KUNI_LOGO = "data:image/webp;base64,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";
 // Photo shipped next to the card (HACS installs both into www/community/kuni-device-card/).
-const DEFAULT_PHOTO = "/local/community/kuni-device-card/kuni.webp";
+// The Kuni picture is built into the card itself (no separate file to fetch, nothing on the Home Assistant disk).
+const DEFAULT_PHOTO = "data:image/webp;base64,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";
 const BAD_STATES = new Set(["unknown", "unavailable"]);
 const SLOT_COUNT = 3;
 const TIMER_PRESETS = [1800, 3600, 7200, 14400];
@@ -63,7 +64,7 @@ const TEXT = {
     timer: "טיימר", no_timer: "ללא טיימר", left: "נותרו", active: "פעיל", empty: "ריק", low: "כמעט נגמר",
     slot: "קפסולה", turn_on: "הפעלה", turn_off: "כיבוי", select_scent: "בחירת ריח", not_found: "לא נמצא מכשיר Kuni. בחרו מכשיר בהגדרות הכרטיס.",
     registry_error: "לא ניתן לקרוא את רשימת המכשירים.", failed: "הפקודה נכשלה. נסו שוב.", min: "ד׳", hour: "ש׳",
-    editor_device: "מכשיר", editor_name: "שם להצגה", editor_language: "שפה", editor_image: "תמונת המכשיר (‎/local/…‎)", editor_logo: "לוגו היצרן (‎/local/…‎)", editor_model: "דגם", editor_entities: "ישויות (ריק = אוטומטי מהמכשיר)", role_power: "הפעלה", role_scent: "ריח פעיל", role_intensity: "עוצמת פיזור", role_time_left: "זמן נותר", role_slot_1: "קפסולה 1", role_slot_2: "קפסולה 2", role_slot_3: "קפסולה 3", automatic: "אוטומטי", level: "מילוי",
+    editor_device: "מכשיר", editor_name: "שם להצגה", editor_language: "שפה", editor_image: "תמונת המכשיר (‎/local/…‎)", editor_image_builtin: "התמונה המובנית בכרטיס", editor_logo: "לוגו היצרן (‎/local/…‎)", editor_model: "דגם", editor_entities: "ישויות (ריק = אוטומטי מהמכשיר)", role_power: "הפעלה", role_scent: "ריח פעיל", role_intensity: "עוצמת פיזור", role_time_left: "זמן נותר", role_slot_1: "קפסולה 1", role_slot_2: "קפסולה 2", role_slot_3: "קפסולה 3", automatic: "אוטומטי", level: "מילוי",
     timer_running: "יכבה בעוד", sending: "שולח…",
   },
   en: {
@@ -71,7 +72,7 @@ const TEXT = {
     timer: "Timer", no_timer: "No timer", left: "left", active: "Active", empty: "Empty", low: "Running low",
     slot: "Slot", turn_on: "Turn on", turn_off: "Turn off", select_scent: "Choose scent", not_found: "No Kuni device found. Pick a device in the card settings.",
     registry_error: "Could not read the device registry.", failed: "The command failed. Please try again.", min: "m", hour: "h",
-    editor_device: "Device", editor_name: "Display name", editor_language: "Language", editor_image: "Device photo (/local/…)", editor_logo: "Maker's logo (/local/…)", editor_model: "Model", editor_entities: "Entities (empty = found on the device)", role_power: "Power", role_scent: "Current scent", role_intensity: "Intensity", role_time_left: "Time left", role_slot_1: "Slot 1", role_slot_2: "Slot 2", role_slot_3: "Slot 3", automatic: "Automatic", level: "Level",
+    editor_device: "Device", editor_name: "Display name", editor_language: "Language", editor_image: "Device photo (/local/…)", editor_image_builtin: "The picture built into the card", editor_logo: "Maker's logo (/local/…)", editor_model: "Model", editor_entities: "Entities (empty = found on the device)", role_power: "Power", role_scent: "Current scent", role_intensity: "Intensity", role_time_left: "Time left", role_slot_1: "Slot 1", role_slot_2: "Slot 2", role_slot_3: "Slot 3", automatic: "Automatic", level: "Level",
     timer_running: "Turns off in", sending: "Sending…",
   },
 };
@@ -384,6 +385,24 @@ class KuniDeviceCard extends HTMLElement {
     const generation = this._generation;
     const hass = this._hass;
     const key = hass.connection || hass;
+    // The device and entities found last time are kept in the browser, so the card draws in full straight away
+    // on the next load (no empty frame first); the registry is still read and the card redraws only if it changed.
+    const memo = `kuni-device-card:${this._config.device_id || ""}|${this._config.entity || ""}`;
+    let known = "", same = false;
+    if (!this._resolved) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(memo) || "null");
+        const device = saved && hass.devices?.[saved.device];
+        const ids = Object.values(saved?.roles || {});
+        if (device && ids.length && ids.every((id) => hass.states?.[id])) {
+          this._device = device;
+          this._roles = { ...saved.roles, ...(this._config.entities || {}) };
+          this._resolved = true;
+          known = JSON.stringify([device.id, this._roles]);
+          this._render();
+        }
+      } catch { /* nothing kept, or storage is off: the registry below */ }
+    }
     try {
       if (retry) registryCache.delete(key);
       if (!registryCache.has(key)) registryCache.set(key, quickRegistry(hass, KUNI_DOMAIN));
@@ -391,13 +410,19 @@ class KuniDeviceCard extends HTMLElement {
       if (generation !== this._generation) return;
       this._device = resolveDevice(this._config, devices, entries);
       // Entities picked by hand replace the ones found on the device.
-      this._roles = { ...(this._device ? resolveRoles(this._device, entries) : {}), ...(this._config.entities || {}) };
+      const found = this._device ? resolveRoles(this._device, entries) : {};
+      this._roles = { ...found, ...(this._config.entities || {}) };
       this._registryError = "";
+      try {
+        if (this._device) localStorage.setItem(memo, JSON.stringify({ device: this._device.id, roles: found }));
+        else localStorage.removeItem(memo);
+      } catch { /* storage is off: nothing kept */ }
+      same = !!known && known === JSON.stringify([this._device?.id, this._roles]);
     } catch {
       registryCache.delete(key);
       if (generation === this._generation) this._registryError = this._t("registry_error");
     } finally {
-      if (generation === this._generation) { this._resolved = true; this._resolving = false; this._render(); }
+      if (generation === this._generation) { this._resolved = true; this._resolving = false; if (!same) this._render(); }
     }
   }
   _timeLeft() { return remainingSeconds(this._state("time_left"), Date.now(), this._timerSet); }
@@ -602,7 +627,7 @@ class KuniDeviceCardEditor extends HTMLElement {
       <label>${this._t("editor_device")}<select data-field="device_id"><option value="">${this._t("automatic")}</option>${devices.map((d) => `<option value="${escapeHTML(d.id)}" ${d.id === c.device_id ? "selected" : ""}>${escapeHTML(d.name_by_user || d.name || d.id)}</option>`).join("")}</select></label>
       <label>${this._t("editor_name")}<input data-field="name" value="${escapeHTML(c.name || "")}"></label>
       <label>${this._t("editor_language")}<select data-field="language"><option value="" ${!c.language ? "selected" : ""}>${this._t("automatic")}</option><option value="he" ${c.language === "he" ? "selected" : ""}>עברית</option><option value="en" ${c.language === "en" ? "selected" : ""}>English</option></select></label>
-      <label>${this._t("editor_image")}<input data-field="image" value="${escapeHTML(c.image || "")}" placeholder="${DEFAULT_PHOTO}"></label>
+      <label>${this._t("editor_image")}<input data-field="image" value="${escapeHTML(c.image || "")}" placeholder="${this._t("editor_image_builtin")}"></label>
       <label>${this._t("editor_logo")}<input data-field="logo" value="${escapeHTML(c.logo || "")}"></label>
       <label>${this._t("editor_model")}<input data-field="model" value="${escapeHTML(c.model || "")}"></label>
       <h3 style="font-size:14px;margin:18px 0 4px">${this._t("editor_entities")}</h3>
@@ -668,12 +693,13 @@ console.info(`%c KUNI-DEVICE-CARD %c ${KUNI_VERSION} `, "background:#b48ad8;colo
   const LABEL = new WeakMap();
   const isLabel = (el) => {
     let v = LABEL.get(el);
-    if (v === undefined) { v = getComputedStyle(el).textOverflow === 'ellipsis'; LABEL.set(el, v); }
+    if (v === undefined) { const t = getComputedStyle(el).textOverflow; v = t === 'ellipsis'; if (t) LABEL.set(el, v); } // not kept while the card is off the page (no style yet)
     return v;
   };
   // s: { sizes, bases, outliers } per card. Only groups that are new or have a label cut are measured again,
   // so a redraw that changes a few values costs one layout, not a few per group.
   const fit = (root, s) => {
+    if (!root.host?.isConnected) return; // a late frame after the card left the page measures nothing
     const groups = new Map();
     for (const el of root.querySelectorAll('*')) {
       if (el.style.fontSize && el.dataset.fit === undefined) continue;
@@ -779,6 +805,15 @@ console.info(`%c KUNI-DEVICE-CARD %c ${KUNI_VERSION} `, "background:#b48ad8;colo
     if (!root.__deviceLink) { root.__deviceLink = true; root.addEventListener('click', (ev) => openDevice(card, ev)); }
     return true;
   };
+  // The browser reads a card's connectedCallback once, when the card is defined, so the wrap below does not reach
+  // cards on the dashboard; the first hass does. Home Assistant hands it over before the card is on the page, so
+  // the card is looked at again every frame until it is (at most ~2 s): the labels are fitted before the first draw.
+  const whenOn = (card, n = 0) => {
+    if (card.__shared || card.__sharedWait && n === 0) return;
+    card.__sharedWait = true;
+    if ((card.isConnected && setup(card)) || n > 120 || typeof requestAnimationFrame !== 'function') { card.__sharedWait = false; return; }
+    requestAnimationFrame(() => { card.__sharedWait = false; whenOn(card, n + 1); });
+  };
   const patch = (C) => {
     if (!C || C.prototype.__sharedLook) return;
     C.prototype.__sharedLook = true;
@@ -800,7 +835,7 @@ console.info(`%c KUNI-DEVICE-CARD %c ${KUNI_VERSION} `, "background:#b48ad8;colo
     if (hassDesc?.set) {
       Object.defineProperty(C.prototype, 'hass', {
         ...hassDesc,
-        set(value) { hassDesc.set.call(this, value); if (!this.__shared && this.isConnected) setup(this); },
+        set(value) { hassDesc.set.call(this, value); if (!this.__shared) whenOn(this); },
       });
     }
   };
