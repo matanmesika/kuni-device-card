@@ -230,7 +230,9 @@ test('extra_styles is added to the card CSS on every render and cannot end the s
 test('the bundled photo is shown by default; image: none or a custom image replace it', () => {
   const c = card();
   c._render();
-  assert.match(c.shadowRoot.innerHTML, /<img class="photo" src="\/local\/community\/kuni-device-card\/kuni\.webp"/);
+  // The picture is built into the card: no file is fetched from the Home Assistant disk.
+  assert.match(c.shadowRoot.innerHTML, /<img class="photo" src="data:image\/webp;base64,UklGR/);
+  assert.ok(!get("DEFAULT_PHOTO").includes('/local/'));
   c._config = { language: 'en', image: 'none' }; c._render();
   assert.doesNotMatch(c.shadowRoot.innerHTML, /class="photo"/);
   assert.ok(c.shadowRoot.innerHTML.includes(get("DEVICE_ART")));
